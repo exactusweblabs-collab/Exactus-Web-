@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300..700;1,300..700&family=Inter:wght@300..600&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --color-carbon: #0A0A0A;
+  --color-porcelain: #F2F2F2;
+  --color-emerald: #00C78F;
+  --color-emerald-deep: #00A677;
+  --color-warm-white: #F2F2F2;
+  --color-charcoal: #0D0D0E;
+  --color-graphite: #919191;
+  --color-deep-graphite: #4D4D4D;
+
+  --font-display: "Inter Tight", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --tracking-luxe: 0.32em;
+  --tracking-editorial: -0.04em;
+}
+
+@layer base {
+  :root {
+    --background: 240 4% 4%;
+    --foreground: 0 0% 95%;
+    --card: 240 4% 6%;
+    --popover: 240 4% 6%;
+    --primary: 165 100% 39%;
+    --secondary: 240 4% 10%;
+    --muted: 240 4% 12%;
+    --muted-foreground: 240 4% 57%;
+    --border: 240 4% 14%;
+    --input: 240 4% 14%;
+    --ring: 165 100% 39%;
+    --radius: 0px;
+  }
+
+  * {
+    border-color: rgba(255, 255, 255, 0.05);
+    border-radius: 0px !important;
+  }
+
+  body {
+    background-color: #0A0A0A;
+    color: #F2F2F2;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: var(--tracking-editorial);
+  }
+}
+
+@layer utilities {
+  .laser-line {
+    background: linear-gradient(90deg, transparent, #00C78F, transparent);
+  }
+
+  .grain {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+
+  .glass {
+    background: rgba(13, 13, 14, 0.6);
+    backdrop-filter: blur(20px) saturate(140%);
+  }
+
+  .emerald-glow {
+    box-shadow: 0 0 80px -20px hsla(165, 100%, 39%, 0.5);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  ::selection {
+    background: hsla(165, 100%, 39%, 0.25);
+    color: white;
+  }
+}
+
+@keyframes scan {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.animate-scan {
+  animation: scan 1.2s linear infinite;
+}
+

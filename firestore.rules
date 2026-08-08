@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'exactusweblabs@gmail.com'
+      );
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // --- Inquiries ---
+    match /inquiries/{inquiryId} {
+      allow create: if (
+        isValidId(inquiryId) &&
+        isValidInquiry(incoming()) &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time
+      );
+      
+      allow read, update, delete: if isAdmin();
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll(['name', 'industry', 'budget', 'message', 'email', 'status', 'createdAt']) &&
+             data.name is string && data.name.size() <= 100 &&
+             (data.keys().hasAny(['company']) ? data.company is string : true) &&
+             data.industry in ["Hotels", "Restaurants", "Medical", "Legal", "Tourism", "Real Estate", "Retail", "Other"] &&
+             data.budget in ["€2,900 - €5,000", "€5,000 - €10,000", "€10,000 - €25,000", "€25,000+", "Not sure yet"] &&
+             data.message is string && data.message.size() <= 2000 &&
+             data.email is string && data.email.size() <= 255 &&
+             data.status in ["new", "contacted", "archived"] &&
+             data.createdAt is timestamp;
+    }
+  }
+}

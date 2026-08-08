@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "inquiry": {
+      "title": "Inquiry",
+      "description": "A contact request from a potential client.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Name of the person making the inquiry."
+        },
+        "company": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Company name (optional)."
+        },
+        "industry": {
+          "type": "string",
+          "enum": ["Hotels", "Restaurants", "Medical", "Legal", "Tourism", "Real Estate", "Retail", "Other"],
+          "description": "The industry the client operates in."
+        },
+        "budget": {
+          "type": "string",
+          "enum": ["€2,900 - €5,000", "€5,000 - €10,000", "€10,000 - €25,000", "€25,000+", "Not sure yet"],
+          "description": "Budget range for the project."
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Detailed description of the project vision."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 255,
+          "description": "Contact email address."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "contacted", "archived"],
+          "description": "Current status of the lead."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the inquiry was submitted."
+        }
+      },
+      "required": ["name", "industry", "budget", "message", "email", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": "inquiry",
+      "description": "Collection of all client inquiries."
+    }
+  }
+}
